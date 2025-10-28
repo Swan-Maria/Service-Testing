@@ -17,9 +17,15 @@ internal class Service : IService
 
     public MyModel CreateModel(string data) => Convert(_repository.CreateModel(data));
 
-    public MyModel GetModel(Guid id)
+    public MyModel? GetModel(Guid id)
     {
-        var model = Convert(_repository.GetModel(id));
+        var domainModel = _repository.GetModel(id);
+        if (domainModel is null)
+        {
+            return null;
+        }
+        
+        var model = Convert(domainModel);
         string description = _modelDescriptionProvider.GetDescription(id);
 
         return model with { Description = description };
